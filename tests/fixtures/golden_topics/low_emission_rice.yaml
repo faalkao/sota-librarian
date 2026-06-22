@@ -1,0 +1,26 @@
+topic: "Effectively Scale Sustainable Low-Emission Rice Systems"
+expected_categories:
+  - AWD and water management
+  - rice methane mitigation
+  - nutrient-use efficiency and fertilizer management
+  - direct-seeded rice and establishment methods
+  - rice straw and residue management
+  - GHG measurement and emission factors
+  - IPCC Tier 1/2/3 rice inventory methods
+  - DNDC / process-based modelling for rice methane
+  - MRV and carbon accounting
+  - carbon finance and rice methane crediting
+  - adoption and farmer behaviour
+  - extension, cooperatives, and service delivery
+  - economics and cost-benefit evidence
+  - Vietnam and Mekong Delta implementation
+  - Southeast Asia / South Asia comparative scaling
+  - policy and programme design
+  - critique, limitations, and trade-offs
+seed_papers:
+  - title: "Alternate wetting and drying irrigation for reducing methane emissions from rice cultivation"
+    doi: ""
+    category: "AWD and water management"
+  - title: "Quantifying methane emissions from rice cultivation in Vietnam using IPCC Tier approaches"
+    doi: ""
+    category: "GHG measurement and emission factors"

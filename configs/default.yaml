@@ -1,0 +1,113 @@
+app:
+  name: "SOTA Librarian"
+  environment: "local"
+  data_dir: "data"
+  db_path: "data/indexes/sqlite/sota_librarian.db"
+  log_dir: "data/logs"
+  run_dir: "data/runs"
+  user_agent: "sota-librarian/0.2 (mailto:your.email@example.com)"
+
+legal:
+  allow_automatic_download: true
+  allowed_legal_sources:
+    - open_access_publisher
+    - preprint_server
+    - institutional_repository
+    - pubmed_central
+    - europe_pmc
+    - core
+    - unpaywall
+    - official_project_page
+    - user_provided
+  disallowed_sources:
+    - scihub
+    - shadow_library
+    - paywall_bypass
+    - unknown_bulk_scrape
+  mark_user_pdfs_non_redistributable: true
+
+sources:
+  enabled:
+    - arxiv
+    - openalex
+    - semantic_scholar
+    - crossref
+    - unpaywall
+  max_results_per_source: 25
+  http_timeout_seconds: 30
+  cache_enabled: true
+  cache_dir: "data/cache/http"
+  rate_limits:
+    # arXiv legacy API recommends no more than one request every three seconds.
+    arxiv:
+      min_seconds_between_requests: 3.2
+    # Semantic Scholar documents 1 request/second for introductory API-key access.
+    semantic_scholar:
+      requests_per_second: 1
+    # Conservative defaults; tune with your own keys/quotas.
+    openalex:
+      requests_per_second: 5
+    crossref:
+      requests_per_second: 3
+    unpaywall:
+      requests_per_second: 3
+
+ranking:
+  default_profile: "ai_fast_moving"
+  max_candidates: 500
+  quality_thresholds:
+    tier_a: 0.78
+    tier_b: 0.60
+    tier_c: 0.42
+
+acquisition:
+  download_tiers:
+    - A
+    - B
+  metadata_only_tiers:
+    - C
+  exclude_tiers:
+    - D
+  preserve_excluded_metadata: true
+  max_downloads_per_run: 100
+  throttle_seconds_per_domain: 2.0
+  download_timeout_seconds: 45
+  max_pdf_size_mb: 100
+
+parsing:
+  chunk_tokens: 800
+  chunk_overlap_tokens: 100
+  min_text_quality_for_no_ocr: 0.55
+  use_ocr_fallback: false
+  use_grobid: false
+
+indexing:
+  full_text: sqlite_fts5
+  vector_store: none
+
+llm:
+  provider: none
+  model: none
+  temperature: 0.1
+
+monitoring:
+  default_cadence: weekly
+  default_update_sources:
+    - arxiv
+    - openalex
+    - crossref
+    - unpaywall
+  max_update_results_per_source: 25
+
+# Stage 8 source defaults. Subscription/API-key placeholders fail gracefully when keys are absent.
+stage8_sources:
+  manual_only:
+    - google_scholar_manual
+  credential_required:
+    - scopus
+    - web_of_science
+    - cab_abstracts
+  enrichment:
+    - github
+    - huggingface
+    - papers_with_code

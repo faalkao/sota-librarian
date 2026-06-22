@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+
+# Build/package outputs
+build/
+dist/
+*.egg-info/
+
+# SOTA Librarian runtime data
+data/cache/**
+data/indexes/**
+data/library/extracted/**
+data/library/papers/**
+data/library/uploads/**
+data/logs/**
+data/runs/**
+
+# Keep empty directory placeholders
+!data/**/.gitkeep
+
+# OS/editor noise
+.DS_Store
+.vscode/
+.idea/
